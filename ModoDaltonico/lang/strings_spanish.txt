@@ -1,0 +1,30 @@
+<?php
+/**
+ * ModoDaltonico - Textos en español.
+ */
+
+$s_plugin_ModoDaltonico_nombre = 'Modo Daltónico';
+$s_plugin_ModoDaltonico_descripcion = 'Personalización accesible de colores para personas con protanopia, deuteranopia o tritanopia, con botón flotante e indicador de estado.';
+$s_plugin_ModoDaltonico_configuracion = 'Configuración';
+$s_plugin_ModoDaltonico_activar = 'Activar';
+$s_plugin_ModoDaltonico_desactivar = 'Desactivar';
+$s_plugin_ModoDaltonico_activado = 'Activado';
+$s_plugin_ModoDaltonico_desactivado = 'Desactivado';
+$s_plugin_ModoDaltonico_protanopia = 'Protanopia (no ve el rojo)';
+$s_plugin_ModoDaltonico_deuteranopia = 'Deuteranopia (no ve el verde)';
+$s_plugin_ModoDaltonico_tritanopia = 'Tritanopia (no ve el azul)';
+$s_plugin_ModoDaltonico_guardar = 'Guardar';
+$s_plugin_ModoDaltonico_cancelar = 'Cancelar';
+$s_plugin_ModoDaltonico_modo_activo = 'Modo daltónico activado';
+$s_plugin_ModoDaltonico_modo_inactivo = 'Modo daltónico desactivado';
+$s_plugin_ModoDaltonico_indicador_activo = 'Modo daltónico activo';
+$s_plugin_ModoDaltonico_boton = 'Modo daltónico';
+$s_plugin_ModoDaltonico_grupo_controles = 'Controles del modo daltónico';
+$s_plugin_ModoDaltonico_tipo_contraste = 'Tipo de contraste';
+$s_plugin_ModoDaltonico_estado_plugin = 'Estado del plugin';
+$s_plugin_ModoDaltonico_estado_inicial = 'Estado inicial del modo';
+$s_plugin_ModoDaltonico_ayuda_boton = 'Enciende o apaga el ajuste de colores. Su elección se recuerda en este navegador.';
+$s_plugin_ModoDaltonico_ayuda_estado_plugin = 'Si se desactiva, no se muestra el botón flotante para ningún usuario.';
+$s_plugin_ModoDaltonico_ayuda_estado_inicial = 'Se usa solo en navegadores sin una preferencia guardada.';
+$s_plugin_ModoDaltonico_ayuda_tipo = 'Tipo sugerido por defecto; cada usuario puede cambiarlo desde el botón flotante.';
+$s_plugin_ModoDaltonico_ayuda_config = 'Los usuarios activan el modo con el botón flotante (abajo a la derecha). La preferencia se guarda en el navegador (localStorage), no en el servidor.';

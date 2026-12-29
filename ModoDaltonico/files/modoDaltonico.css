@@ -1,0 +1,209 @@
+/**
+ * ModoDaltonico - Estilos accesibles para MantisBT.
+ *
+ * Principios:
+ *  - No se cambian los colores de los elementos: se aplica un filtro de
+ *    corrección (daltonización) al documento completo. Las matrices
+ *    conservan los grises (cada fila suma 1), por lo que el texto negro
+ *    sobre blanco y la jerarquía visual se mantienen.
+ *  - El filtro se aplica sobre <html>: en el elemento raíz no crea un
+ *    nuevo bloque contenedor, así que los elementos position: fixed del
+ *    tema (navbar, sidebar) siguen funcionando.
+ *  - Todo lo configurable está en variables CSS (no se asume un tema).
+ */
+
+:root {
+	--md-loaded: 1;
+	--md-ui-bg: #1d2733;
+	--md-ui-fg: #ffffff;
+	--md-ui-border: #ffffff;
+	--md-ui-accent: #ffd60a;
+	--md-ui-accent-fg: #111111;
+	--md-ui-field-bg: #ffffff;
+	--md-ui-field-fg: #111111;
+	--md-ui-focus: #ffd60a;
+	--md-ui-radius: 22px;
+	--md-ui-offset: 16px;
+	--md-ui-gap: 8px;
+	--md-ui-font-size: 13px;
+	--md-ui-control-height: 34px;
+	--md-ui-z: 1035;
+	--md-ui-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+	--md-reserved-space: 72px;
+	--md-cue-width: 4px;
+	--md-focus-width: 3px;
+	--md-fallback-filter: contrast(1.12) saturate(1.15);
+}
+
+/* ---------------------------------------------------------------------------
+ * Filtros de corrección (las definiciones SVG las inyecta modoDaltonico.js)
+ * ------------------------------------------------------------------------ */
+
+html.md-active.md-protanopia {
+	filter: url('#md-filter-protanopia');
+}
+
+html.md-active.md-deuteranopia {
+	filter: url('#md-filter-deuteranopia');
+}
+
+html.md-active.md-tritanopia {
+	filter: url('#md-filter-tritanopia');
+}
+
+/* Fallback seguro si el navegador no admite filtros SVG por referencia. */
+html.md-active.md-fallback {
+	filter: var(--md-fallback-filter);
+}
+
+/* ---------------------------------------------------------------------------
+ * Ayudas visuales no cromáticas (solo con el modo activo; sin desplazar
+ * el layout: se usan subrayados, outline y box-shadow inset)
+ * ------------------------------------------------------------------------ */
+
+html.md-active .page-content td a,
+html.md-active .page-content p a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+html.md-active .alert {
+	box-shadow: inset var(--md-cue-width) 0 0 currentColor;
+}
+
+html.md-active a:focus-visible,
+html.md-active button:focus-visible,
+html.md-active input:focus-visible,
+html.md-active select:focus-visible,
+html.md-active textarea:focus-visible {
+	outline: var(--md-focus-width) solid var(--md-ui-focus);
+	outline-offset: 2px;
+}
+
+/* Espacio reservado para que el control flotante no tape contenido. */
+body.md-has-ui {
+	padding-bottom: var(--md-reserved-space);
+}
+
+/* ---------------------------------------------------------------------------
+ * Control flotante
+ * ------------------------------------------------------------------------ */
+
+.md-ui {
+	position: fixed;
+	right: var(--md-ui-offset);
+	bottom: var(--md-ui-offset);
+	z-index: var(--md-ui-z);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--md-ui-gap);
+	max-width: calc(100vw - (2 * var(--md-ui-offset)));
+	padding: 6px;
+	border-radius: var(--md-ui-radius);
+	background: var(--md-ui-bg);
+	box-shadow: var(--md-ui-shadow);
+	color: var(--md-ui-fg);
+	font-size: var(--md-ui-font-size);
+	line-height: 1.4;
+}
+
+.md-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: var(--md-ui-control-height);
+	margin: 0;
+	padding: 4px 14px;
+	border: 2px solid var(--md-ui-border);
+	border-radius: var(--md-ui-radius);
+	background: transparent;
+	color: var(--md-ui-fg);
+	cursor: pointer;
+	font: inherit;
+	font-weight: 600;
+}
+
+.md-toggle[aria-pressed='true'] {
+	border-color: var(--md-ui-accent);
+	background: var(--md-ui-accent);
+	color: var(--md-ui-accent-fg);
+}
+
+.md-select {
+	min-height: var(--md-ui-control-height);
+	margin: 0;
+	padding: 4px 8px;
+	border: 1px solid var(--md-ui-border);
+	border-radius: 4px;
+	background: var(--md-ui-field-bg);
+	color: var(--md-ui-field-fg);
+	font: inherit;
+}
+
+.md-toggle:focus-visible,
+.md-select:focus-visible {
+	outline: var(--md-focus-width) solid var(--md-ui-focus);
+	outline-offset: 2px;
+}
+
+/* Indicador RF4: visible solo con el modo activo. */
+.md-badge {
+	display: none;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 10px;
+	border-radius: var(--md-ui-radius);
+	background: var(--md-ui-accent);
+	color: var(--md-ui-accent-fg);
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+html.md-active .md-badge {
+	display: inline-flex;
+}
+
+.md-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.md-svg-defs {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+@media (max-width: 480px) {
+	.md-badge-text {
+		display: none;
+	}
+
+	:root {
+		--md-reserved-space: 110px;
+	}
+}
+
+@media print {
+	.md-ui {
+		display: none;
+	}
+
+	html.md-active {
+		filter: none;
+	}
+
+	body.md-has-ui {
+		padding-bottom: 0;
+	}
+}
